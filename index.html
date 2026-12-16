@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Professor Oak's Type Matchup Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Professor Oak's Type Matchup Simulator</h1>
+            <p id="round" hidden></p>
+        </header>
+
+        <!-- Title screen -->
+
+        <section id="title-menu">
+
+            <section class="battle title-battle"
+                     aria-label="Title screen Pokémon battle">
+
+                <div class="pokemon enemy">
+                    <img id="title-enemy-sprite" alt="" hidden>
+                </div>
+
+                <div class="pokemon player">
+                    <img id="title-player-sprite" alt="" hidden>
+                </div>
+
+                <p id="title-loading" role="status">
+                    Loading Pokémon...
+                </p>
+
+            </section>
+
+            <div class="menu title-buttons">
+
+                <button id="how-to-play" class="unread" type="button">
+                    How to Play
+                </button>
+
+                <button id="resume" type="button" hidden>
+                    Resume endless
+                </button>
+
+                <button id="play" type="button">Play</button>
+
+                <button id="records-button" type="button">
+                    Records
+                </button>
+
+            </div>
+        </section>
+
+        <!-- How to Play -->
+
+        <section id="instructions-menu" class="menu" hidden>
+
+            <h2>How to Play</h2>
+
+            <div class="instructions">
+
+                <p>
+                    Hello there! Welcome to the world of Pokémon!
+                    My name is Oak! People call me the Pokémon Prof!
+                    This world is inhabited by creatures called Pokémon!
+                    For some people, Pokémon are pets. Other use them
+                    for fights. Myself… I study Pokémon as a profession.
+                </p>
+
+                <p>
+                    Pokemon come in a variety of Types, and there are
+                    18 unique types a Pokemon can be! Trainers are
+                    expected to memorize how these Types interact
+                    with each other, as Type matchups are key to
+                    winning Pokemon battles!
+                </p>
+
+                <p>
+                    However, many Trainers find the numerous number
+                    of Type interactions overwhelming and difficult
+                    to remember, and not everyone thinks to carry
+                    around a Type chart to every battle.
+                </p>
+
+                <p>
+                    To solve this, I've created "Professor Oak's
+                    Type Matchup Simulator!" This simulator will
+                    put Trainers in various simulated battle, where
+                    the only path forward is by selecting Super
+                    Effective attacks! Spend time in Standard mode
+                    to learn matchups, and to really test yourself,
+                    Challenge Endless and go for a high score!
+                </p>
+
+                <p>I wish you all luck on your journeys!</p>
+
+                <p>-Professor Oak</p>
+
+            </div>
+
+            <button id="instructions-back" type="button">
+                Back
+            </button>
+
+        </section>
+
+        <!-- Game mode selection -->
+
+        <section id="mode-menu" class="menu" hidden>
+
+            <h2>Select game mode</h2>
+
+            <button id="standard" type="button">Standard</button>
+            <button id="endless" type="button">Endless</button>
+            <button id="mode-back" type="button">Back</button>
+
+        </section>
+
+        <!-- Difficulty selection -->
+
+        <section id="difficulty-menu" class="menu" hidden>
+
+            <h2>Select difficulty</h2>
+
+            <button id="easy" type="button">Easy</button>
+            <button id="normal" type="button">Normal</button>
+            <button id="hard" type="button">Hard</button>
+            <button id="difficulty-back" type="button">Back</button>
+
+        </section>
+
+        <!-- Records screen -->
+
+        <section id="records-menu" class="menu" hidden>
+
+            <h2>Records</h2>
+
+            <div class="record-box">
+                <table>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Correct choices</th>
+                            <td id="total-correct">0</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Incorrect choices</th>
+                            <td id="total-incorrect">0</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Rounds played</th>
+                            <td id="total-rounds">0</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Accuracy</th>
+                            <td id="total-accuracy">0%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="record-box">
+
+                <h3>Difficulty records</h3>
+
+                <table class="difficulty-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Difficulty</th>
+                            <th scope="col">Accuracy</th>
+                            <th scope="col">Best streak</th>
+                            <th scope="col">Perfect games</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <th scope="row">Easy</th>
+                            <td id="easy-accuracy">0%</td>
+                            <td id="easy-streak">0</td>
+                            <td id="easy-perfect">0</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Normal</th>
+                            <td id="normal-accuracy">0%</td>
+                            <td id="normal-streak">0</td>
+                            <td id="normal-perfect">0</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Hard</th>
+                            <td id="hard-accuracy">0%</td>
+                            <td id="hard-streak">0</td>
+                            <td id="hard-perfect">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div class="record-box">
+
+                <h3>Endless records</h3>
+
+                <table class="difficulty-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Difficulty</th>
+                            <th scope="col">High score</th>
+                            <th scope="col">Furthest round</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <th scope="row">Easy</th>
+                            <td id="easy-high-score">0</td>
+                            <td id="easy-furthest-round">0</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Normal</th>
+                            <td id="normal-high-score">0</td>
+                            <td id="normal-furthest-round">0</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Hard</th>
+                            <td id="hard-high-score">0</td>
+                            <td id="hard-furthest-round">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <button id="records-back" type="button">Back</button>
+
+            <button id="reset-records" type="button">
+                Reset records
+            </button>
+
+        </section>
+
+        <p id="storage-warning" role="status" hidden></p>
+
+        <!-- Game -->
+
+        <div id="game" hidden>
+
+            <!-- Endless score and lives -->
+
+            <div id="endless-status" hidden>
+
+                <strong id="endless-score">Score: 0</strong>
+
+                <div class="lives-display">
+
+                    <span>Lives:</span>
+
+                    <div id="hearts" role="img"
+                         aria-label="3 lives remaining">
+
+                        <svg class="heart" viewBox="0 0 24 24"
+                             aria-hidden="true">
+                            <path d="M12 21 L3 12
+                                     Q-1 5 5 3
+                                     Q9 1 12 6
+                                     Q15 1 19 3
+                                     Q25 5 21 12 Z"/>
+                        </svg>
+
+                        <svg class="heart" viewBox="0 0 24 24"
+                             aria-hidden="true">
+                            <path d="M12 21 L3 12
+                                     Q-1 5 5 3
+                                     Q9 1 12 6
+                                     Q15 1 19 3
+                                     Q25 5 21 12 Z"/>
+                        </svg>
+
+                        <svg class="heart" viewBox="0 0 24 24"
+                             aria-hidden="true">
+                            <path d="M12 21 L3 12
+                                     Q-1 5 5 3
+                                     Q9 1 12 6
+                                     Q15 1 19 3
+                                     Q25 5 21 12 Z"/>
+                        </svg>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Battlefield -->
+
+            <section id="battlefield" class="battle"
+                     aria-label="Battlefield">
+
+                <div class="info enemy-info">
+
+                    <strong id="enemy-name">—</strong>
+
+                    <div id="enemy-type" class="pokemon-types"></div>
+
+                    <div class="hp">
+                        <span>HP</span>
+
+                        <div class="track">
+                            <div id="enemy-hp" class="health"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="pokemon enemy">
+                    <img id="enemy-sprite" alt="" hidden>
+                </div>
+
+                <div class="pokemon player">
+                    <img id="player-sprite" alt="" hidden>
+                </div>
+
+                <div class="info player-info">
+
+                    <strong id="player-name">—</strong>
+
+                    <div id="player-type" class="pokemon-types"></div>
+
+                    <div class="hp">
+                        <span>HP</span>
+
+                        <div class="track">
+                            <div class="health"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Battle controls -->
+
+            <section class="controls" aria-label="Battle controls">
+
+                <p id="message" role="status" aria-live="polite">
+                    Loading Pokémon...
+                </p>
+
+                <div id="moves"></div>
+
+                <button id="next" type="button" hidden>
+                    Next round
+                </button>
+
+                <div id="result-buttons" hidden>
+
+                    <button id="play-again" type="button">
+                        Play again
+                    </button>
+
+                    <button id="result-title" type="button">
+                        Return to title
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Exit controls -->
+
+            <div id="exit-controls">
+
+                <button id="exit-game" type="button">
+                    Return to title
+                </button>
+
+                <button id="give-up" type="button" hidden>
+                    Give up
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Audio controls -->
+
+        <footer>
+
+            <div class="audio-controls">
+
+                <label for="volume">Volume</label>
+
+                <input
+                    id="volume"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="50"
+                    step="1"
+                >
+
+                <span id="volume-value">50%</span>
+
+                <button id="mute" type="button" aria-pressed="false">
+                    Mute
+                </button>
+
+            </div>
+
+            <p id="audio-warning" role="status" hidden></p>
+
+        </footer>
+
+    </main>
+</body>
+</html>

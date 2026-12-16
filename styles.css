@@ -1,0 +1,559 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #e8e7d9;
+    color: #30382f;
+    font-family: 'Courier New', monospace;
+}
+
+main {
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 12px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 20px;
+    margin: 0;
+}
+
+header p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Menus */
+
+.menu {
+    background: #304e58;
+    border: 4px solid #ad965d;
+    padding: 14px;
+    margin-top: 12px;
+    color: white;
+}
+
+.menu h2 {
+    font-size: 18px;
+    margin: 0 0 14px;
+}
+
+.menu button {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.menu button:last-child {
+    margin-bottom: 0;
+}
+
+/* Title screen */
+
+.title-battle {
+    margin-top: 12px;
+}
+
+.title-buttons {
+    margin-top: 0;
+}
+
+#title-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Unread instructions button */
+
+#how-to-play.unread {
+    background: #8bea49;
+    font-weight: bold;
+}
+
+#how-to-play.unread:hover,
+#how-to-play.unread:focus-visible {
+    background: #a5f56d;
+}
+
+/* How to Play */
+
+.instructions {
+    background: #faf8e8;
+    color: #30382f;
+    border: 3px solid #424b40;
+    padding: 18px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.instructions p {
+    margin: 0 0 18px;
+}
+
+.instructions p:last-child {
+    margin-bottom: 0;
+    text-align: right;
+}
+
+/* Records */
+
+.record-box {
+    background: #faf8e8;
+    color: #30382f;
+    border: 3px solid #424b40;
+    padding: 12px;
+    margin-bottom: 12px;
+    overflow-x: auto;
+}
+
+.record-box h3 {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.record-box table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.record-box th,
+.record-box td {
+    padding: 10px 4px;
+    border-bottom: 1px solid #a6a79a;
+}
+
+.record-box th {
+    text-align: left;
+    font-weight: normal;
+}
+
+.record-box td {
+    text-align: right;
+    font-weight: bold;
+}
+
+.record-box tbody tr:last-child th,
+.record-box tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.difficulty-table thead th {
+    font-weight: bold;
+    text-align: right;
+}
+
+.difficulty-table thead th:first-child {
+    text-align: left;
+}
+
+#reset-records {
+    background: #e8b7a6;
+}
+
+#reset-records:hover,
+#reset-records:focus-visible {
+    background: #d99d8a;
+}
+
+#storage-warning,
+#audio-warning {
+    padding: 10px;
+    background: #faf8e8;
+    border: 3px solid #424b40;
+    font-size: 14px;
+}
+
+/* Endless mode */
+
+#endless-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 0;
+    margin-bottom: 4px;
+}
+
+.lives-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#hearts {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.heart {
+    width: 24px;
+    height: 24px;
+    fill: #b83d3d;
+    stroke: #424b40;
+    stroke-width: 1.5px;
+}
+
+.heart.lost {
+    fill: #c6c6b9;
+}
+
+/* Battlefield */
+
+.battle {
+    position: relative;
+    height: clamp(270px, 54vw, 400px);
+    background: #dce5c5;
+    border: 4px solid #424b40;
+    overflow: hidden;
+}
+
+.info {
+    position: absolute;
+    width: 43%;
+    padding: 10px;
+    background: #faf8e8;
+    border: 3px solid #424b40;
+    z-index: 2;
+}
+
+.info strong {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.enemy-info {
+    top: 8%;
+    left: 3%;
+}
+
+.player-info {
+    bottom: 8%;
+    right: 3%;
+}
+
+/* Pokémon type symbols */
+
+.type-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    background-image: url('images.png');
+    background-repeat: no-repeat;
+}
+
+.type-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pokemon-types {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+button .move-type {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+button .type-icon {
+    margin: 0;
+}
+
+/* Health bars */
+
+.hp {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.track {
+    flex: 1;
+    background: #53584b;
+    padding: 3px;
+}
+
+.health {
+    width: 100%;
+    height: 7px;
+    background: #62a34e;
+    transition: width .35s;
+}
+
+/* Pokémon sprites */
+
+.pokemon {
+    position: absolute;
+    width: 44%;
+    height: 48%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.pokemon::before {
+    content: '';
+    position: absolute;
+    bottom: 4%;
+    width: 90%;
+    height: 18%;
+    background: #a9bd89;
+    border-radius: 50%;
+}
+
+.enemy {
+    right: 3%;
+    top: 1%;
+}
+
+.player {
+    left: 3%;
+    bottom: 1%;
+}
+
+.pokemon img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.fainted {
+    animation: faint .45s forwards;
+}
+
+@keyframes faint {
+    to {
+        transform: translateY(35%);
+        opacity: 0;
+    }
+}
+
+/* Battle controls */
+
+.controls {
+    background: #304e58;
+    border: 4px solid #ad965d;
+    padding: 14px;
+    color: white;
+}
+
+#message {
+    min-height: 48px;
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+#moves {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+button {
+    font: inherit;
+    color: #30382f;
+    background: #faf8e8;
+    border: 3px solid #424b40;
+    padding: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled),
+button:focus-visible {
+    background: #e4e9b9;
+    outline: 2px solid #ad965d;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+button.correct {
+    background: #c4dfaa;
+}
+
+button.incorrect {
+    background: #e8b7a6;
+}
+
+#next {
+    margin-top: 8px;
+    width: 100%;
+    text-align: center;
+}
+
+/* Results and exit controls */
+
+#result-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+#result-buttons button {
+    text-align: center;
+}
+
+#exit-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+#exit-controls button {
+    flex: 1;
+    text-align: center;
+}
+
+#give-up {
+    background: #e8b7a6;
+}
+
+#give-up:hover,
+#give-up:focus-visible {
+    background: #d99d8a;
+}
+
+/* Audio controls */
+
+footer {
+    margin-top: 12px;
+}
+
+.audio-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    background: #faf8e8;
+    border: 3px solid #424b40;
+    font-size: 14px;
+}
+
+#volume {
+    flex: 1;
+    min-width: 80px;
+    accent-color: #304e58;
+    cursor: pointer;
+}
+
+#volume-value {
+    min-width: 4ch;
+    text-align: right;
+}
+
+#mute {
+    min-width: 85px;
+    padding: 8px;
+    text-align: center;
+}
+
+#mute[aria-pressed="true"] {
+    background: #e8b7a6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Smaller screens */
+
+@media (max-width: 480px) {
+    main {
+        margin: 12px auto;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+
+    .info {
+        padding: 6px;
+        font-size: 13px;
+    }
+
+    .pokemon-types {
+        font-size: 11px;
+        gap: 4px 6px;
+    }
+
+    button {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .record-box {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .record-box th,
+    .record-box td {
+        padding: 8px 3px;
+    }
+
+    .instructions {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .audio-controls {
+        gap: 6px;
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    #endless-status {
+        font-size: 14px;
+    }
+
+    .heart {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .health {
+        transition: none;
+    }
+
+    .fainted {
+        animation: none;
+        opacity: 0;
+    }
+}
